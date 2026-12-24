@@ -10,7 +10,20 @@
 
 This project uses **`playwright-test`** only (not legacy `@playwright/mcp`).
 
-**Optional — Atlassian (Jira) MCP:** remote **`atlassian`** at `https://mcp.atlassian.com/v2/mcp` (workspace example pins `?site=jira-mcp-test.atlassian.net`). Enable in **Customize → MCPs** and complete OAuth. If the UI hangs on **Exchanging token**, use only one Atlassian entry (disable the Marketplace plugin if you also have `mcp.json`), **Logout** under the server, fully restart Cursor, try again. Check **View → Output → MCP Logs** for `401 after successful authentication` or JSON parse errors on exchange. Update Cursor to the latest build if exchange fails with 404. API-token auth: [Atlassian guide](https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-authentication-via-api-token/) in user-level `~/.cursor/mcp.json`.
+**Optional — Atlassian (Jira) MCP:** remote **`atlassian`** at `https://mcp.atlassian.com/v2/mcp` (workspace example pins `?site=jira-mcp-test.atlassian.net`). Enable in **Customize → MCPs** and complete OAuth.
+
+If the UI hangs on **Exchanging token**:
+
+1. Use only one Atlassian entry (disable the Marketplace plugin if you also have `mcp.json`).
+2. **Logout** under the server, fully restart Cursor, try again.
+3. **Windows + AVG (or similar):** **Web Shield** HTTPS scanning can break OAuth. Prefer an **exception** over leaving shield off:
+   - **AVG** → **Menu** → **Settings** → **General** → **Exceptions** → add **Website**:
+     - `https://*.atlassian.com` (wildcard works for MCP + OAuth hosts)
+   - Optionally add **Application** exception for `Cursor.exe` (see `where cursor` in PowerShell for the path).
+4. Check **View → Output → MCP Logs** for `401 after successful authentication` or JSON parse errors on exchange.
+5. Update Cursor to the latest build if exchange fails with 404.
+
+Alternative: API-token auth in user-level `~/.cursor/mcp.json` — [Atlassian guide](https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-authentication-via-api-token/).
 
 Example `test_run` payload:
 
