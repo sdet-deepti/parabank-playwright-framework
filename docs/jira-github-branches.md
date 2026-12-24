@@ -31,10 +31,21 @@ cd "c:\Users\Deepti Yadav\parabank-playwright-framework"
 .\scripts\build-jira-git-history.ps1
 ```
 
-**Push to** [github.com/sdet-deepti](https://github.com/sdet-deepti) (create empty repo `parabank-playwright-framework` first):
+**Remote (SSH from WSL — keys on WSL):**
 
-```powershell
-git remote add origin https://github.com/sdet-deepti/parabank-playwright-framework.git
+```bash
+cd "/mnt/c/Users/Deepti Yadav/parabank-playwright-framework"
+git remote set-url origin git@github.com:sdet-deepti/parabank-playwright-framework.git
 git push -u origin main
 git push origin KAN-11 KAN-2 KAN-3 KAN-4 KAN-5 KAN-6 KAN-7 KAN-8 KAN-9 KAN-12 KAN-13
 ```
+
+**Pull requests (GitHub MRs):** one open PR per story, incremental diff (`KAN-11` → `KAN-2` → … → `main`):
+
+```bash
+chmod +x scripts/create-jira-pull-requests.sh
+./scripts/create-jira-pull-requests.sh
+gh pr list
+```
+
+`main` already contains the full tree; these PRs document each Jira slice for reviewers. Merge in GitHub UI if you want them closed (optional).
