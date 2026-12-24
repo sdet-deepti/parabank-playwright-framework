@@ -1,0 +1,32 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Local session / registration state (shared demo user)
+registration-state.json
+.parabank-user.json
+
+# Agent checkpoints (local backups)
+.checkpoints/
+
+# Logs and local run artifacts
+*.log
+full-run*.log
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Cursor: keep examples only (mcp.json is machine-specific)
+.cursor/mcp.json

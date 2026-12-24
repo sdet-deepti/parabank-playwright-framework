@@ -1,0 +1,31 @@
+---
+description: Which model plans, implements, and reviews work in this repo
+alwaysApply: true
+---
+
+# Model roles: plan, implement, review
+
+Rules cannot force a model. Pick the model in the Cursor picker (or the `Task` subagent `model`) to match the phase.
+
+| Phase | Model tier | When |
+|-------|-----------|------|
+| Plan | Grok or Sonnet (high) | Unclear scope, 3+ files, new module, root-cause hunts, anything touching shared files (`src/utils`, `src/pages/base`, `playwright.config.ts`) |
+| Implement | Haiku (or another small/fast model) | The plan names exact files and edits: add a test case, rename, update test data, edit docs and traceability tables |
+| Review | Sonnet or another model different from the implementer | After every implementation, before reporting done |
+
+## Workflow
+
+1. Planner writes a mini-plan: goal, files, steps, verify command, out of scope (per `token-efficiency.mdc`).
+2. Implementer follows the plan literally. If the plan is wrong or incomplete, stop and send it back instead of improvising.
+3. Reviewer checks the diff against `AGENTS.md`: no `waitForTimeout`, `.error:visible` plus `waitForOutcome()` for validation, no huge amounts, shared helpers reused, docs updated in the same change, no secrets.
+4. Run the affected specs (`-g` patterns in single quotes on PowerShell). Report what actually ran and passed.
+
+## Stay on the planner tier for
+
+- Debugging a failing test (read the failure screenshot and probe the live site before changing a test).
+- Deciding whether a test expectation or the application is wrong.
+- Changes to the session helper, page-object base classes, or the config.
+
+## Note
+
+Haiku is not in the subagent model list currently available to the agent (Sonnet 5.5, Composer 2.5, Grok 4.6 and 4.7 are). Select Haiku manually in the editor, or use `composer-2.5` or a `-low` variant as the implementer when delegating through `Task`.

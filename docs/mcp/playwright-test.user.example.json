@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "playwright-test": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "C:\\Program Files\\nodejs\\npx.cmd",
+        "playwright",
+        "run-test-mcp-server",
+        "--config",
+        "C:\\Users\\YOUR_USER\\parabank-playwright-framework\\playwright.config.ts"
+      ]
+    }
+  }
+}
