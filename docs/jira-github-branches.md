@@ -45,7 +45,9 @@ git push origin KAN-11 KAN-2 KAN-3 KAN-4 KAN-5 KAN-6 KAN-7 KAN-8 KAN-9 KAN-12 KA
 ```bash
 chmod +x scripts/create-jira-pull-requests.sh
 ./scripts/create-jira-pull-requests.sh
+./scripts/patch-pr-bodies.sh    # Summary + Scope + Jira + test plan on each PR
+./scripts/merge-open-jira-prs.sh
 gh pr list
 ```
 
-`main` already contains the full tree; these PRs document each Jira slice for reviewers. Merge in GitHub UI if you want them closed (optional).
+PR description templates live in `scripts/pr-bodies/pr-*.md` (one file per PR number). `patch-pr-bodies.sh` uses the GitHub API (`gh api`) because `gh pr edit` can fail on some repos.

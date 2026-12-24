@@ -12,7 +12,7 @@ git fetch origin
 open_pr() {
   local base="$1" head="$2" title="$3" jira_key="$4"
   local body
-  body=$(printf '%s\n' "## Jira" "${JIRA}/${jira_key}" "" "## Summary" "Incremental PR: **${base}** → **${head}**." "" "## Test plan" "- [ ] Module tests per README.md")
+  body=$(printf '%s\n' "## Summary" "${title} (incremental: \`${base}\` → \`${head}\`)." "" "## Jira" "${JIRA}/${jira_key}" "" "## Test plan" "- [ ] Run matching module from README.md" "- [ ] After opening PRs, run \`scripts/patch-pr-bodies.sh\` for full descriptions")
 
   if gh pr view --json number --jq .number "$head" 2>/dev/null | grep -q .; then
     echo "Skip (PR may exist for $head): gh pr list --search head:$head"
