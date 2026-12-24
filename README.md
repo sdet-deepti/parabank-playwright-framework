@@ -2,19 +2,19 @@
 
 Playwright + TypeScript + Page Object Model for the [ParaBank](https://parabank.parasoft.com/parabank/index.htm) public demo (`workers: 1`, one shared customer). Requirements in **`specs/`**, automation in **`tests/parabank/`**, explored and replayed through Cursor **`playwright-test` MCP** (`browser_*`, `test_run`) and the same **`npx playwright test`** CLI.
 
-## Start here (first read)
+## Start here
 
 | Order | Read | Why |
 |------:|------|-----|
-| 1 | **This file** | Setup (npm + **`playwright-test` MCP**), run commands, spec ↔ requirements map |
+| 1 | [README.md](README.md) | Setup (npm + **`playwright-test` MCP**), run commands, spec ↔ requirements map — [Setup](#setup-cli--cursor-mcp) · [Run tests](#run-tests-cli) · [Specs table](#specs-and-requirements) |
 | 2 | [docs/how-it-works.md](docs/how-it-works.md) | Flow diagram: spec-driven → MCP → Planner → Generator → Healer → prove |
 | 3 | [docs/workflow.md](docs/workflow.md) | Journeys (J1–J15), session helpers, POM, test data |
-| 4 | One module triple | e.g. [specs/login/login-requirements.md](specs/login/login-requirements.md) → `tests/parabank/parabank-login.spec.ts` → `src/pages/parabank/home.page.ts` |
+| 4 | One module (requirements → tests → page object) | Every feature uses the same three layers. **Login example:** [login-requirements.md](specs/login/login-requirements.md) → [parabank-login.spec.ts](tests/parabank/parabank-login.spec.ts) → [home.page.ts](src/pages/parabank/home.page.ts) |
 | 5 | [specs/README.md](specs/README.md) | Module index (same map as below, with per-module run shortcuts) |
 
 Skip on day one: [AGENTS.md](AGENTS.md) (for Cursor agents), [.github/chatmodes/README.md](.github/chatmodes/README.md) (optional legacy presets).
 
-**Doc index (no extra READMEs):** [docs/README.md](docs/README.md).
+**Doc index:** [docs/README.md](docs/README.md).
 
 ## Setup (CLI + Cursor MCP)
 
